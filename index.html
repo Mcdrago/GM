@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Love 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  text-align:center;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ffd6e7,#ffeaf4,#ffd1dc);
+  transition:1s ease;
+}
+
+/* Floating background */
+.floating{
+  position:fixed;
+  bottom:-50px;
+  opacity:0.6;
+  animation:floatUp 10s linear infinite;
+}
+@keyframes floatUp{
+  to{transform:translateY(-110vh);}
+}
+
+/* Text */
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:70px;
+  margin-top:140px;
+  color:#ff2e75;
+  text-shadow:0 0 25px pink;
+  opacity:0;
+  transition:2s;
+}
+
+.subtitle{
+  font-weight:300;
+  opacity:0;
+  transition:2s;
+}
+
+.fade-in{
+  opacity:1 !important;
+}
+
+/* Buttons */
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+  transition:.3s;
+}
+
+.yes{background:#ff2e75;color:white;}
+.no{background:#444;color:white;position:relative;}
+.hidden{display:none;}
+
+/* Modal */
+.modal{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+/* Animations */
+.confetti,.rose,.firework,.sparkle{
+  position:fixed;
+}
+
+.confetti{
+  width:8px;height:8px;
+  animation:fall 3s linear forwards;
+}
+@keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+.firework{
+  width:6px;height:6px;border-radius:50%;
+  animation:explode 1s ease-out forwards;
+}
+@keyframes explode{to{transform:scale(12);opacity:0;}}
+
+.rose{
+  font-size:24px;
+  top:-20px;
+  animation:roseFall 5s linear forwards;
+}
+@keyframes roseFall{to{transform:translateY(110vh);opacity:0;}}
+
+.sparkle{
+  font-size:16px;
+  animation:sparkle 2s linear forwards;
+}
+@keyframes sparkle{to{transform:translateY(-50px);opacity:0;}}
+
+/* Lily */
+#lily{
+  font-size:160px;
+  text-shadow:0 0 40px hotpink;
+  animation:floatLily 4s ease-in-out infinite alternate;
+}
+@keyframes floatLily{
+  to{transform:translateY(-20px);}
+}
+
+.letter{
+  font-family:'Great Vibes',cursive;
+  font-size:28px;
+  max-width:700px;
+  margin:30px auto;
+  opacity:0;
+  transition:2s;
+}
+</style>
+</head>
+<body>
+
+<h1 id="title">Hello Love 💗</h1>
+<h3 class="subtitle" id="subtitle">Hope you had a great day ✨</h3>
+
+<button onclick="toggleMusic()">Play Music 🎶</button>
+
+<div id="proposal" class="hidden">
+<h2>Will you be mine forever?</h2>
+<button class="yes" onclick="sayYes()">Kabul Hai 💖</button>
+<button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<div id="flowerSection" class="hidden">
+<button onclick="showFlower()">Grab Your Flower 🌸</button>
+</div>
+
+<div id="flowerArea" class="hidden">
+<div id="lily">🌸</div>
+<div class="letter" id="letter">
+When you love someone,<br><br>
+you have to be brave —<br>
+brave enough to tell them you love them,<br>
+or brave enough to watch them love someone else.<br><br>
+And I don’t want to be the second one.<br><br>
+As I said earlier…<br>
+I intend to be your last.<br><br>
+Yours,<br>
+Santa Klaus ❤️
+</div>
+</div>
+
+<div id="modal" class="modal hidden">
+<p>Are you sure, Love? Think again 😜💗</p>
+<img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" width="150">
+<br><br>
+<button onclick="closeModal()">Okay 😅</button>
+</div>
+
+<iframe id="ytplayer" width="0" height="0"
+src="https://www.youtube.com/embed/Vabo2KVaEwA?enablejsapi=1"
+allow="autoplay"></iframe>
+
+<script>
+
+/* Intro Sequence */
+window.onload=()=>{
+setTimeout(()=>title.classList.add("fade-in"),1500);
+setTimeout(()=>subtitle.classList.add("fade-in"),3000);
+setTimeout(()=>proposal.classList.remove("hidden"),4500);
+}
+
+/* Floating background */
+setInterval(()=>{
+let el=document.createElement("div");
+el.className="floating";
+el.innerHTML=["💖","🧸","🌸"][Math.floor(Math.random()*3)];
+el.style.left=Math.random()*100+"vw";
+el.style.fontSize=(20+Math.random()*20)+"px";
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),10000);
+},800);
+
+/* Music */
+let playing=false;
+function toggleMusic(){
+let player=document.getElementById("ytplayer").contentWindow;
+if(!playing){
+player.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+playing=true;
+}else{
+player.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+playing=false;
+}
+}
+
+/* No button */
+let noCount=0;
+noBtn.onmouseover=()=>{
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*80+"%";
+noBtn.style.top=Math.random()*70+"%";
+}
+noBtn.onclick=()=>{
+noCount++;
+noBtn.style.transform=`scale(${1-noCount*0.1})`;
+if(noCount>=3){
+noBtn.style.opacity="0";
+modal.classList.remove("hidden");
+}
+}
+function closeModal(){modal.classList.add("hidden");}
+
+/* YES */
+function sayYes(){
+document.body.style.background="linear-gradient(135deg,#ffb6d9,#ffd1dc)";
+launchConfetti();launchFireworks();rainRoses();heartBurst();
+proposal.innerHTML="<h2>You just made me the happiest person alive 💖</h2><img src='https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif' width='200'>";
+setTimeout(()=>flowerSection.classList.remove("hidden"),2500);
+}
+
+/* Effects */
+function launchConfetti(){
+for(let i=0;i<60;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=["#ff2e75","gold","hotpink"][Math.floor(Math.random()*3)];
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}}
+function launchFireworks(){
+for(let i=0;i<25;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*60+"vh";
+f.style.background=["gold","hotpink","#ff2e75"][Math.floor(Math.random()*3)];
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}}
+function rainRoses(){
+for(let i=0;i<25;i++){
+let r=document.createElement("div");
+r.className="rose";
+r.innerHTML="🌹";
+r.style.left=Math.random()*100+"vw";
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),5000);
+}}
+function heartBurst(){
+for(let i=0;i<20;i++){
+let h=document.createElement("div");
+h.className="sparkle";
+h.innerHTML="💖";
+h.style.left="50%";
+h.style.top="50%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+}}
+function showFlower(){
+flowerArea.classList.remove("hidden");
+setTimeout(()=>letter.classList.add("fade-in"),3000);
+}
+</script>
+</body>
+</html>
